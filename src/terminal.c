@@ -118,6 +118,8 @@ void create_bash(GtkWidget *terminal, GtkWidget *notebook) {
         TRUE
     );
 
+    envp = g_environ_setenv(envp, "TERM", "xterm-256color", TRUE);
+
     const gchar *shell = g_environ_getenv(envp, "SHELL");
     if (!shell) {
         shell = "/bin/sh";
